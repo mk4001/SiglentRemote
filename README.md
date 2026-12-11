@@ -1,55 +1,56 @@
 # 〰️ SiglentRemote
 
-> **Remote control and monitoring for Siglent digital oscilloscopes — directly from your iPhone or iPad.**
+> **Remote control and monitoring for Siglent digital oscilloscopes — from your iPhone, iPad or Mac.**
 
-[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS-blue?style=flat-square&logo=apple)](https://github.com/mk4001/SiglentRemote)
-[![Swift](https://img.shields.io/badge/Swift-6.0-orange?style=flat-square&logo=swift)](https://swift.org)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS%20%7C%20macOS-blue?style=flat-square&logo=apple)](https://github.com/mk4001/SiglentRemote)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE.txt)
 [![TCP](https://img.shields.io/badge/protocol-SCPI%20over%20TCP%2FIP-informational?style=flat-square)]()
 
 ---
 
 ## Overview
 
-**SiglentRemote** is a native iOS/macOS app that gives you full remote control of your Siglent SDS-series oscilloscope over your local network — no proprietary software, no cloud, no registration required. Just your instrument, your network, and your device.
+**SiglentRemote** is a native app that gives you remote control of your Siglent SDS-series oscilloscope over your local network — no proprietary software, no cloud, no account. Just your instrument, your network, and your device.
 
-Connect via TCP/IP on port 5025 (LXI standard) and get instant access to acquisition controls, live measurements, screen capture, and raw waveform data — all from a clean, native SwiftUI interface.
+It connects over TCP/IP on port 5025 (the LXI/SCPI standard) and gives you the instrument's screen, its acquisition and channel controls, live measurements and raw waveform data in a clean SwiftUI interface that adapts to iPhone, iPad and Mac.
+
+No oscilloscope at hand? Tap **Try Demo** on the empty screen to explore the whole app with simulated data.
 
 ---
 
 ## Features
 
-### 🎛️ Acquisition Control
-- **Run / Stop / Single / Auto Setup** — full trigger mode control
-- **Timebase adjustment** — from 1 ns/div to 50 s/div via picker
-- **Trigger status monitoring** — Armed, Triggered, Stop, Auto, Normal, Single
+### 🖥️ Scope screen
+- The instrument's own display, captured as a BMP in one tap (**Capture**)
+- **Live View** — continuous refresh with a frame-rate counter
+- **Share / Save / Copy** the screenshot, full-screen viewer with pinch-to-zoom
+- Frequency and trigger status always visible on top of the screen
 
-### 📊 Live Monitor
-- Real-time **frequency**, **timebase**, and **trigger status** readout
-- Configurable auto-refresh interval: 1 s / 2 s / 5 s / 10 s
-- **Channel measurements**: Vpp, RMS, Mean, Min, Max, Period, Frequency
-- Support for **CH1 and CH2** independently
+### 🎛️ Acquisition and controls
+- **Run / Stop / Single** — the active trigger mode is highlighted, read back from the instrument
+- **Normal trigger**, **Auto Setup**, and **Restore Defaults** (always asks for confirmation)
+- **Timebase** from 1 ns/div to 50 s/div with − / + steps, and **Center** to bring the trigger point back to the middle
+- **CH1 / CH2**: on/off, V/div from 500 µV to 10 V with − / + steps, vertical offset
+- Settings are read from the instrument on connection, so the app always starts in sync with it
 
-### 🖥️ Vertical Controls
-- **V/div scale** picker: 1 mV/div to 10 V/div
-- **Vertical offset** with direct SCPI send
-- Channel **enable / disable**
+### 📊 Measurements
+- Per-channel readout: **Frequency, Vpp, RMS, Period, Mean, Min, Max**
+- Values refresh automatically every 2 seconds
 
-### 📸 Screen Capture
-- One-tap **BMP screenshot** acquisition from the oscilloscope display
-- **Pinch-to-zoom** full-screen viewer
-- **Save** to Photos or Files, **Copy** to clipboard
+### 〰️ Waveform acquisition
+- Raw waveform data from **CH1 or CH2**, plotted with SwiftUI Charts
+- Smart downsampling that keeps the peaks, so long records stay fluid
+- **Export to CSV** (time in seconds, voltage in volts)
+- The trigger mode you had before the acquisition is restored afterwards
 
-### 〰️ Waveform Acquisition
-- Full **raw waveform data** capture (CH1, up to 14 Mpts)
-- Smart **downsampling** for fluid rendering (max 10 000 display points)
-- Native **SwiftUI Charts** rendering with cardinal interpolation
-- **Export to CSV** (time in seconds, voltage in volts) via iOS Share Sheet
+### 🧰 Console
+- Send any **SCPI command** manually, with quick buttons for the common queries
+- Timestamped log of everything sent (`>>`) and received (`<<`)
 
-### 🖥️ Manual Console
-- Send any **SCPI command** manually
-- Raw response log with timestamps (`>>` sent / `<<` received)
-- Full **response log** accessible as a dedicated tab
+### 💻 On the Mac
+- A single window: the scope screen in the center, instrument controls on the right, measurements below, collapsible console
+- Live View runs inside the main window
+- **⇧⌘L** opens the full response log, **⌘?** opens the built-in help
 
 ---
 
@@ -58,11 +59,11 @@ Connect via TCP/IP on port 5025 (LXI standard) and get instant access to acquisi
 | Instrument | Status |
 |---|---|
 | Siglent SDS1202X-E | ✅ Tested |
-| Siglent SDS1104X-E | ⚠️ Should work (SCPI compatible) |
-| Siglent SDS2000X-E series | ⚠️ Should work (SCPI compatible) |
+| Siglent SDS1104X-E | ⚠️ Should work (same SCPI dialect) |
+| Siglent SDS2000X-E series | ⚠️ Should work (same SCPI dialect) |
 | Any SCPI oscilloscope on port 5025 | 🔄 Untested |
 
-> **Note:** The app targets the SDS1202X-E SCPI dialect. Other instruments in the SDS-X-E family share the same command set and should be compatible.
+> The app targets the SDS1202X-E SCPI dialect. Other instruments of the SDS-X-E family share the same command set and should be compatible.
 
 ---
 
@@ -70,66 +71,37 @@ Connect via TCP/IP on port 5025 (LXI standard) and get instant access to acquisi
 
 | | Minimum |
 |---|---|
-| iOS | 16.0 |
-| macOS | 13.0 (Ventura) |
-| Xcode | 15.0 |
-| Swift | 5.9 |
-| Network | LAN / Wi-Fi (same subnet as oscilloscope) |
+| iPhone / iPad | iOS 17.6 |
+| Mac | macOS 14.6 |
+| Network | LAN / Wi-Fi on the same subnet as the oscilloscope |
 
 ---
 
-## Setup Guide
+## Quick Start
 
-### 1. Configure the oscilloscope
+1. **On the oscilloscope:** `Utility → I/O → LAN`. Make sure LAN is enabled and note the IP address (a static address is recommended).
+2. **In the app:** enter that IP address — in **Settings** on iPhone/iPad, in the field at the top of the window on Mac. The port (5025) is fixed.
+3. Tap **Connect**. The indicator turns green (**Online**), the model is read from the instrument and its screen appears.
 
-On the oscilloscope front panel:
-
-```
-Utility → I/O → LAN
-```
-
-- Set a **static IP** (recommended) or use DHCP and note the assigned address
-- Make sure **TCP/IP** is enabled
-- Port **5025** must be open (default on all Siglent LXI instruments)
-
-### 2. Configure the app
-
-1. Open **SiglentRemote** → tap the **Settings** tab
-2. Enter the oscilloscope IP address (e.g. `192.168.1.13`)
-3. The port (5025) is fixed and requires no configuration
-
-### 3. Connect
-
-- Go to the **Controls** tab
-- Tap **Connect** — the status indicator will turn 🟢 **Online**
-- You're in
+The last address you used is remembered.
 
 ---
 
-## Architecture
+## Troubleshooting
 
-The project is structured as a standard SwiftUI multi-platform app:
+**The scope accepts only one connection at a time.** If the app shows an orange *"The instrument is not responding. Another app or device may already be connected to it."* banner, or values stay at `--`, close the other app, the web interface or the other device that is connected to the oscilloscope, then reconnect. If it still doesn't answer, power-cycle the instrument.
 
-```
-SiglentRemote/
-├── SiglentRemoteApp.swift       # App entry point (iOS)
-├── ContentView.swift            # TabView root + shared state
-├── OscilloscopeController.swift # ViewModel — TCP/SCPI engine (@Observable)
-├── WaveformGraphView.swift      # SwiftUI Charts waveform renderer
-├── SettingsView.swift           # Settings tab (IP, About)
-└── SiglentAboutView.swift       # About page
+**It never connects.** Check that the oscilloscope and your device are on the same network. Guest Wi-Fi networks and VLANs that isolate devices will reach the router but never the instrument. Also make sure no firewall blocks TCP port 5025.
 
-SiglentRemote_tvOS/
-├── SiglentRemote_tvOSApp.swift  # tvOS entry point
-└── ContentView_tvOS.swift       # tvOS-specific layout
-```
+**Channel 2 shows `OFF`.** The channel is switched off on the instrument; turn it on from the CH2 card.
 
-### Key design decisions
+**Waveform acquisition stops the oscilloscope for a moment.** The instrument has to be stopped to read a consistent record; the previous trigger mode is restored when the download ends.
 
-- **`@Observable`** macro on `OscilloscopeController` — single source of truth, no manual `objectWillChange`
-- **`NWConnection`** (Network framework) — modern async TCP, no BSD sockets
-- **`@AppStorage`** for IP persistence — zero boilerplate, survives app restarts
-- **SCPI over raw TCP** — no library dependencies, pure socket communication
+---
+
+## Free trial and Pro
+
+SiglentRemote includes a **7-day free trial** with every feature unlocked. After the trial, a **one-time purchase** unlocks the app for good — no subscription, no recurring charges.
 
 ---
 
@@ -139,20 +111,23 @@ Commands used by the app (Siglent dialect):
 
 | Command | Description |
 |---|---|
-| `SCDP` | Screen capture (returns BMP binary) |
-| `TRig_MoDe AUTO\|STOP\|NORM\|SINGLE` | Trigger mode |
+| `*IDN?` | Instrument identity (model and firmware shown in the app) |
+| `SCDP` | Screen capture (returns a BMP, 768 066 bytes on the SDS1202X-E) |
+| `TRig_MoDe AUTO\|STOP\|NORM\|SINGLE` / `TRMD?` | Set / read the trigger mode |
 | `ASET` | Auto Setup |
 | `*RST` | Factory reset |
-| `Time_DIV <value>` | Set timebase (e.g. `1MS`, `500US`) |
+| `Time_DIV <value>` / `TDIV?` | Set / read the timebase (e.g. `1MS`, `500US`) |
 | `HPOS <value>ns` | Horizontal position |
-| `C1:VDIV <value>` | CH1 vertical scale |
-| `C1:OFST <value>` | CH1 vertical offset |
-| `CYMT?` | Query frequency |
-| `SAST?` | Query trigger status |
-| `TDIV?` | Query timebase |
-| `C1:PAVA FREQ\|PKPK\|RMS\|…` | Channel measurements |
-| `C1:WF? ALL` | Waveform preamble |
-| `C1:WF? DAT2` | Raw waveform data (binary) |
+| `C1:TRA ON\|OFF` / `C1:TRA?` | Channel on/off |
+| `C1:VDIV <value>` / `C1:VDIV?` | Vertical scale |
+| `C1:OFST <value>` / `C1:OFST?` | Vertical offset |
+| `CYMT?` | Frequency counter |
+| `SAST?` | Trigger status |
+| `SARA?` | Sample rate |
+| `C1:PAVA? FREQ\|PKPK\|RMS\|PER\|MEAN\|MIN\|MAX` | Channel measurements |
+| `C1:WF? DAT2` | Raw waveform data |
+
+The same commands work for `C2`. Waveform samples are signed 8-bit values (two's complement, 25 levels per division): `voltage = code × (V/div ÷ 25) − offset`.
 
 ---
 
@@ -163,27 +138,9 @@ SiglentRemote communicates **only** with the oscilloscope on your local network.
 - ❌ No data sent to external servers
 - ❌ No analytics or telemetry
 - ❌ No account or registration required
-- ✅ All settings stored locally on device
+- ✅ All settings stored locally on the device
 
----
-
-## Build from Source
-
-```bash
-git clone https://github.com/mk4001/SiglentRemote.git
-cd SiglentRemote
-open SiglentRemote.xcodeproj
-```
-
-Select your target (iOS or macOS), set your development team in **Signing & Capabilities**, then build and run.
-
-> No external dependencies — the project uses only Apple frameworks (`SwiftUI`, `Network`, `Charts`, `UniformTypeIdentifiers`).
-
----
-
-## Contributing
-
-Bug reports and pull requests are welcome. For major changes, please open an issue first to discuss what you'd like to change.
+Full policy: <https://mf-lab.com/privacy> · Support: <https://www.mf-lab.com/support/>
 
 ---
 
@@ -197,9 +154,3 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE.txt
 
 > SiglentRemote is an independent third-party application and is **not affiliated with, endorsed by, or supported by Siglent Technologies Co., Ltd.**
 > Siglent™ is a registered trademark of Siglent Technologies Co., Ltd.
-
----
-
-<div align="center">
-  Made with ❤️ for the electronics community — <a href="https://mf-lab.com">mf-lab.com</a>
-</div>

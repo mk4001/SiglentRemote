@@ -140,7 +140,7 @@ SiglentRemote communicates **only** with the oscilloscope on your local network.
 - ❌ No account or registration required
 - ✅ All settings stored locally on the device
 
-Full policy: <https://mf-lab.com/privacy> · Support: <https://www.mf-lab.com/support/>
+Full policy: <https://www.mf-lab.com/SiglentRemote_Privacy-Policy.html> · Support: <https://www.mf-lab.com/support/>
 
 ---
 
